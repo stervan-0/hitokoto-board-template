@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ひとことボード</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <h1>ひとことボード</h1>
+      <p>意気込みや自己紹介を、ひとことで残そう。</p>
+    </header>
+
+    <main class="main">
+      <!-- 投稿フォーム（動きは js/form.js） -->
+      <form id="post-form" class="form">
+        <label for="name">名前</label>
+        <input id="name" name="name" type="text" autocomplete="off">
+
+        <label for="text">ひとこと</label>
+        <textarea id="text" name="text" rows="3"></textarea>
+
+        <p id="form-error" class="form-error" role="alert"></p>
+        <button type="submit">投稿する</button>
+      </form>
+
+      <!-- 投稿の一覧（中身は js/list.js が作る） -->
+      <section aria-labelledby="list-title">
+        <h2 id="list-title">みんなのひとこと</h2>
+        <ul id="post-list" class="post-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>

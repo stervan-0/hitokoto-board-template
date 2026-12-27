@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    init: true
+    environment:
+      PORT: ${PORT:-3000}
+    ports:
+      # 「自分のパソコンの番号:コンテナの中の番号」をつなぐ
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
+    volumes:
+      # 手元で直したファイルを、そのままコンテナの中でも使う
+      - ./server:/app/server
+      - ./public:/app/public
